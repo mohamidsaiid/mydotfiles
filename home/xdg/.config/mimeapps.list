@@ -1,0 +1,35 @@
+[Default Applications]
+application/pdf=org.pwmt.zathura.desktop
+image/jpeg=nsxiv.desktop
+image/png=nsxiv.desktop
+image/gif=nsxiv.desktop
+image/webp=nsxiv.desktop
+image/bmp=nsxiv.desktop
+image/tiff=nsxiv.desktop
+image/svg+xml=nsxiv.desktop
+x-scheme-handler/http=chromium.desktop
+x-scheme-handler/https=chromium.desktop
+x-scheme-handler/chrome=userapp-Zen-0JHQM3.desktop
+text/html=chromium.desktop
+application/x-extension-htm=userapp-Zen-0JHQM3.desktop
+application/x-extension-html=userapp-Zen-0JHQM3.desktop
+application/x-extension-shtml=userapp-Zen-0JHQM3.desktop
+application/xhtml+xml=userapp-Zen-0JHQM3.desktop
+application/x-extension-xhtml=userapp-Zen-0JHQM3.desktop
+application/x-extension-xht=userapp-Zen-0JHQM3.desktop
+x-scheme-handler/about=chromium.desktop
+x-scheme-handler/unknown=chromium.desktop
+x-scheme-handler/claude-cli=claude-code-url-handler.desktop
+x-scheme-handler/postman=Postman.desktop
+
+[Added Associations]
+x-scheme-handler/http=userapp-Zen-0JHQM3.desktop;userapp-Zen-JQL5M3.desktop;
+x-scheme-handler/https=userapp-Zen-0JHQM3.desktop;userapp-Zen-JQL5M3.desktop;
+x-scheme-handler/chrome=userapp-Zen-0JHQM3.desktop;userapp-Zen-JQL5M3.desktop;
+text/html=userapp-Zen-JQL5M3.desktop;userapp-Zen-0JHQM3.desktop;
+application/x-extension-htm=userapp-Zen-JQL5M3.desktop;userapp-Zen-0JHQM3.desktop;
+application/x-extension-html=userapp-Zen-JQL5M3.desktop;userapp-Zen-0JHQM3.desktop;
+application/x-extension-shtml=userapp-Zen-JQL5M3.desktop;userapp-Zen-0JHQM3.desktop;
+application/xhtml+xml=userapp-Zen-JQL5M3.desktop;userapp-Zen-0JHQM3.desktop;
+application/x-extension-xhtml=userapp-Zen-JQL5M3.desktop;userapp-Zen-0JHQM3.desktop;
+application/x-extension-xht=userapp-Zen-JQL5M3.desktop;userapp-Zen-0JHQM3.desktop;

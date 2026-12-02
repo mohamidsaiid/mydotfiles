@@ -1,0 +1,19 @@
+#!/usr/bin/bash
+# /usr/local/bin/sb-volume
+
+info="$(pactl get-sink-volume @DEFAULT_SINK@)"
+mute="$(pactl get-sink-mute @DEFAULT_SINK@)"
+percent="$(echo "$info" | grep -oP '\d+(?=%)' | head -1)"
+
+if echo "$mute" | grep -q 'yes'; then
+    icon_volume="󰝟"   # U+F075F muted
+elif [ "$percent" -lt 20 ]; then
+    icon_volume="󰕿"   # U+F057F low
+elif [ "$percent" -lt 60 ]; then
+    icon_volume="󰖀"   # U+F0580 medium
+else
+    icon_volume="󰕾"   # U+F057E high
+fi
+
+printf "%s %s%%" "$icon_volume" "$percent"
+exit 0

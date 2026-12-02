@@ -1,0 +1,6 @@
+nodejs
+go
+python3-pip
+docker
+docker-compose
+lazygit

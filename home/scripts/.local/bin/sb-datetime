@@ -1,0 +1,9 @@
+#!/usr/bin/bash
+# ~/.local/bin/sb-datetime
+# dwmblocks date/time block — plain text, Nerd Font clock icons
+
+hour=$(date '+%I')
+icons=("" "" "" "" "" "" "" "" "" "" "" "")
+icon_clock="${icons[$((10#$hour - 1))]}"
+
+printf "%s %s" "$icon_clock" "$(date '+%a %d %b, %H:%M')"

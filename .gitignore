@@ -1,0 +1,18 @@
+# secrets never go in the repo
+secrets.env
+*.env
+!secrets.env.example
+# build output
+*.o
+suckless/dwm/dwm
+suckless/dwm/dwm-msg
+suckless/dmenu/dmenu
+suckless/dmenu/stest
+suckless/slock/slock
+suckless/slstatus/slstatus
+suckless/dwmblocks/dwmblocks
+suckless/dwmblocks/sigdwmblocks/sigdwmblocks
+suckless/dwmblocks/xgetrootname/xgetrootname
+# noise
+.zcompdump*
+*_history

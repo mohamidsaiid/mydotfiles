@@ -1,0 +1,35 @@
+#!/usr/bin/bash
+# Description: Script to get battery status
+
+for battery in /sys/class/power_supply/BAT?; do
+    percent=$(cat "$battery/capacity")  # battery percentage
+    status="$(cat "$battery/status")"   # battery status
+
+    [ "$status" = "Charging" ] && icon_charge=" "
+
+    if [ "$percent" -eq 100 ]; then
+        icon_battery="󰁹"   # U+F0079 battery full
+    elif [ "$percent" -ge 90 ]; then
+        icon_battery="󰂂"   # U+F0082 battery 90
+    elif [ "$percent" -ge 80 ]; then
+        icon_battery="󰂁"   # U+F0081 battery 80
+    elif [ "$percent" -ge 70 ]; then
+        icon_battery="󰂀"   # U+F0080 battery 70
+    elif [ "$percent" -ge 60 ]; then
+        icon_battery="󰁿"   # U+F007F battery 60
+    elif [ "$percent" -ge 50 ]; then
+        icon_battery="󰁾"   # U+F007E battery 50
+    elif [ "$percent" -ge 40 ]; then
+        icon_battery="󰁽"   # U+F007D battery 40
+    elif [ "$percent" -ge 30 ]; then
+        icon_battery="󰁼"   # U+F007C battery 30
+    elif [ "$percent" -ge 20 ]; then
+        icon_battery="󰁻"   # U+F007B battery 20
+    elif [ "$percent" -ge 10 ]; then
+        icon_battery="󰁺"   # U+F007A battery 10
+    else
+        icon_battery="󰁸"   # U+F0078 battery alert/empty
+    fi
+
+    printf "%s%s%s %d%%%s" "$s2d_color2" "$icon_charge" "$icon_battery" "$percent" "$s2d_reset"
+done && exit 0

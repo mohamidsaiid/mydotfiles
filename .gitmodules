@@ -1,0 +1,3 @@
+[submodule "home/nvim/.config/nvim"]
+	path = home/nvim/.config/nvim
+	url = https://github.com/mohamidsaiid/neorickkk

@@ -1,0 +1,18 @@
+#!/usr/bin/bash
+# /usr/local/bin/sb-cpu
+
+icon_cpu="󰍛"
+
+read -r _ user nice system idle iowait irq softirq _ < /proc/stat
+total=$((user + nice + system + idle + iowait + irq + softirq))
+used=$((total - idle - iowait))
+
+sleep 0.5
+
+read -r _ user2 nice2 system2 idle2 iowait2 irq2 softirq2 _ < /proc/stat
+total2=$((user2 + nice2 + system2 + idle2 + iowait2 + irq2 + softirq2))
+used2=$((total2 - idle2 - iowait2))
+
+percent=$(( (used2 - used) * 100 / (total2 - total) ))
+
+printf "%s %s%%" "$icon_cpu" "$percent"

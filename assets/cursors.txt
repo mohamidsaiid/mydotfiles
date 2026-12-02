@@ -1,0 +1,2 @@
+# name	url
+Bibata-Modern-Ice	https://github.com/ful1e5/Bibata_Cursor/releases/latest/download/Bibata-Modern-Ice.tar.xz

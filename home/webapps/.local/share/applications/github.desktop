@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Name=github
+Comment=github
+Exec=github
+Terminal=false
+Type=Application
+Icon=webapp-github
+Categories=Network;WebApp;
+StartupNotify=true
+StartupWMClass=github

@@ -1,0 +1,3 @@
+# Nerd Fonts release archive names (https://github.com/ryanoasis/nerd-fonts/releases)
+AdwaitaMono
+JetBrainsMono

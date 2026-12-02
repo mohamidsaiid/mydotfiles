@@ -1,0 +1,17 @@
+#!/bin/bash
+# Launch a URL as a standalone web app window using Brave on dwm/X11/Void Linux.
+# Usage: webapp.sh <url> [extra brave flags...]
+
+BROWSER=$(command -v brave || command -v brave-browser || echo "")
+
+if [ -z "$BROWSER" ]; then
+    echo "Error: browser not found in PATH" >&2
+    exit 1
+fi
+
+if [ -z "$1" ]; then
+    echo "Usage: $(basename "$0") <url> [extra flags...]" >&2
+    exit 1
+fi
+
+exec setsid "$BROWSER" --app="$1" "${@:2}"

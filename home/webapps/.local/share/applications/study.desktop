@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Name=study
+Comment=study
+Exec=study
+Terminal=false
+Type=Application
+Icon=webapp-study
+Categories=Network;WebApp;
+StartupNotify=true
+StartupWMClass=study

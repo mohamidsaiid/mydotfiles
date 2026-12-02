@@ -1,0 +1,6 @@
+pipewire
+wireplumber
+alsa-pipewire
+pavucontrol
+NetworkManager
+network-manager-applet

@@ -1,0 +1,4 @@
+font-awesome
+noto-fonts-emoji
+noto-fonts-cjk
+noto-fonts-ttf

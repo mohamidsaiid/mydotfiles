@@ -1,0 +1,69 @@
+#!/usr/bin/env bash
+# powermenu.sh — dmenu power menu for dwm + Void Linux (runit)
+# Install:
+#   sudo cp powermenu.sh /usr/local/bin/powermenu
+#   sudo chmod +x /usr/local/bin/powermenu
+#
+# Bind in dwm's config.h:
+#   static const char *powermenu[] = { "powermenu", NULL };
+#   { MODKEY|ShiftMask, XK_e, spawn, {.v = powermenu} },
+
+# ── Options ────────────────────────────────────────────────────────────────────
+OPTIONS="  Lock\n  Logout\n  Suspend\n  Hibernate\n  Reboot\n  Shutdown\n  Cancel"
+
+# ── dmenu appearance (tweak to taste) ─────────────────────────────────────────
+DMENU_ARGS=(
+  -i                      # case insensitive
+  -p "Power:"             # prompt
+  -fn "monospace:size=11"
+  -nb "#282a36"           # normal background  — Dracula Background
+  -nf "#f8f8f2"           # normal foreground  — Dracula Foreground
+  -sb "#bd93f9"           # selected background — Dracula Purple
+  -sf "#282a36"           # selected foreground — Dracula Background (contrast)
+  -l 6                    # vertical list, 6 lines
+)
+
+# ── Prompt and choose ─────────────────────────────────────────────────────────
+CHOSEN=$(printf "%b" "$OPTIONS" | dmenu "${DMENU_ARGS[@]}")
+
+case "$CHOSEN" in
+  "  Lock")
+    # slock is the suckless locker and pairs naturally with dwm
+    # i3lock is also fine: sudo xbps-install i3lock
+    if   command -v slock   &>/dev/null; then doas slock
+    elif command -v i3lock  &>/dev/null; then i3lock -c 282a36
+    else notify-send "powermenu" "No screen locker found (install slock or i3lock)"; fi
+    ;;
+
+  "  Logout")
+    # Kill dwm — its startx/xinitrc loop will exit cleanly
+    killall dwm
+    ;;
+
+  "  Suspend")
+    # zzz is Void's built-in suspend helper (part of base system)
+    # It handles s2ram/s2disk without needing root if configured
+    slock &
+    doas zzz
+    ;;
+
+  "  Hibernate")
+    # zzz is Void's built-in suspend helper (part of base system)
+    # It handles s2ram/s2disk without needing root if configured
+    slock &
+    doas ZZZ
+    ;;
+
+
+  "  Reboot")
+    doas reboot
+    ;;
+
+  "  Shutdown")
+    doas poweroff
+    ;;
+
+  "  Cancel"|"")
+    exit 0
+    ;;
+esac

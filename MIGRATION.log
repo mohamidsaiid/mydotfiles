@@ -1,0 +1,49 @@
+alacritty/alacritty.toml                 LOCAL (newer than mydotfiles)
+lf/lfrc                                  LOCAL (newer than mydotfiles)
+picom/picom.conf                         LOCAL (newer than mydotfiles)
+polybar/config.ini                       LOCAL (newer than mydotfiles)
+lf/previwer                              LOCAL only
+.tmux.conf                               REMOTE (2026-07-28 > local 2026-06-20)
+ghostty/config                           REMOTE (2026-09-13 > local 2026-03-23)
+herdr/*                                  REMOTE only
+rofi/*                                   REMOTE only
+i3, kitty, ranger, polybar/instructions.txt, scripts(broken submodule) DROPPED
+.config/sxhkd/sxhkdrc                    LOCAL only
+.config/btop/btop.conf                   LOCAL only
+.config/yazi/package.toml                LOCAL only
+.config/redshift/redshift.conf           LOCAL only
+.config/autostart/redshift-gtk.desktop   LOCAL only
+.config/Thunar/accels.scm                LOCAL only
+.config/Thunar/uca.xml                   LOCAL only
+.config/xfce4/xfconf/xfce-perchannel-xml/thunar.xml LOCAL only
+.config/mimeapps.list                    LOCAL only
+.config/user-dirs.dirs                   LOCAL only
+.config/user-dirs.locale                 LOCAL only
+.zshrc                                   LOCAL only
+.p10k.zsh                                LOCAL only
+.profile                                 LOCAL only
+.bash_profile                            LOCAL only
+.bashrc                                  LOCAL only
+.bash_logout                             LOCAL only
+.inputrc                                 LOCAL only
+.xinitrc                                 LOCAL only
+.xprofile                                LOCAL only
+.gitconfig                               LOCAL only
+.claude/settings.json                    LOCAL only
+.local/share/applications/Google.desktop LOCAL only
+.local/share/applications/icons/Google.png LOCAL only
+.local/share/applications/Telegram.desktop LOCAL only
+.local/share/applications/icons/Telegram.png LOCAL only
+.local/share/applications/email.desktop  LOCAL only
+.local/share/applications/icons/email.png LOCAL only
+.local/share/applications/github.desktop LOCAL only
+.local/share/applications/icons/github.png LOCAL only
+.local/share/applications/spotify.desktop LOCAL only
+.local/share/applications/icons/spotify.png LOCAL only
+.local/share/applications/study.desktop  LOCAL only
+.local/share/applications/icons/study.png LOCAL only
+.local/share/applications/youtube.desktop LOCAL only
+.local/share/applications/icons/youtube.png LOCAL only
+.local/share/applications/chatgpt.desktop LOCAL only
+.local/share/applications/icons/claude.png LOCAL only
+scripts: /usr/local/bin + ~/src/scripts -> home/scripts/.local/bin  LOCAL

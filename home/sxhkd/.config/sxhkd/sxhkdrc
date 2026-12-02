@@ -1,0 +1,90 @@
+super + Escape
+	pkill -USR1 -x sxhkd
+
+super + d
+    rofi -show drun
+
+super + m
+    launch-or-focus "open.spotify.com" "spotify"
+
+super + shift + a
+    launch-or-focus "claude.ai" "ai"
+
+super + b
+    launch-or-focus "brave-browser" "brave-browser"
+
+super + shift + o
+    launch-or-focus obsidian
+
+super + shift + e
+    launch-or-focus "live.outlook.com" email
+
+super + e
+    launch-or-focus thunar
+
+super + shift + s
+    launch-or-focus study
+
+super + shift + c
+    launch-or-focus Telegram
+
+super + s
+    launch-or-focus google
+
+super + shift + g
+    launch-or-focus github
+
+
+#volume and media control
+XF86AudioRaiseVolume
+    pactl set-sink-volume @DEFAULT_SINK@ +4dB && pkill -RTMIN+10 dwmblocks
+
+XF86AudioLowerVolume
+    pactl set-sink-volume @DEFAULT_SINK@ -4dB && pkill -RTMIN+10 dwmblocks
+
+XF86AudioMute
+    pactl set-sink-mute @DEFAULT_SINK@ toggle && pkill -RTMIN+10 dwmblocks
+
+XF86AudioPlay
+    playerctl play-pause
+
+XF86AudioNext
+    playerctl next
+
+XF86AudioPrev
+    playerctl previous
+
+#screen lock
+super + x
+    slock
+super + shift + Escape
+    powermenu
+
+super + i 
+    slock &; doas zzz
+
+Print 
+    maim "/home/$USER/Pictures/$(date).jpg"
+
+super + Print
+    maim --window $(xdotool getactivewindow) "/home/$USER/Pictures/$(date).jpg"
+shift + Print
+    maim --select "/home/$USER/Pictures/$(date).jpg"
+
+## Clipboard Screenshots
+ctrl + Print
+    maim | xclip -selection clipboard -t image/png
+ctrl + super + Print
+    maim --window $(xdotool getactivewindow) | xclip -selection clipboard -t image/png
+ctrl + shift + Print 
+    maim --select | xclip -selection clipboard -t image/png
+
+## switching monitors
+super + shift + m 
+    xrandr --output eDP-1 --off --output HDMI-1 --auto
+
+super + ctrl + shift + m
+    xrandr --output HDMI-1 --off --output eDP-1 --auto
+
+super + shift + ctrl + o
+    monitormenu

@@ -1,0 +1,12 @@
+wireplumber &
+polybar &
+dex -a &
+sxhkd &
+setxkbmap -layout us,ara -option grp:win_space_toggle &
+feh --bg-scale --randomize "$HOME"/Pictures/pics/Wallpapers/purple-theme/*
+# ibhagwan fork needs --experimental-backends; mainline picom rejects it
+if picom --help 2>&1 | grep -q experimental-backends; then
+  picom --experimental-backends --config "$HOME/.config/picom/picom.conf" &
+else
+  picom --config "$HOME/.config/picom/picom.conf" &
+fi

@@ -1,0 +1,10 @@
+#!/usr/bin/bash
+# /usr/local/bin/sb-ram
+
+icon_ram="󰍛"
+
+used="$(free -m --si | grep '^Mem:' | awk '{print $3}')"
+total="$(free -m --si | grep '^Mem:' | awk '{print $2}')"
+percent=$(( used * 100 / total ))
+
+printf "%s %s%%" "$icon_ram" "$percent"

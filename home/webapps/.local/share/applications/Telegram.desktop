@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Name=Telegram
+Comment=Telegram
+Exec=Telegram
+Terminal=false
+Type=Application
+Icon=webapp-Telegram
+Categories=Network;WebApp;
+StartupNotify=true
+StartupWMClass=Telegram

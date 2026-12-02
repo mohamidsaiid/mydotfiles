@@ -1,0 +1,15 @@
+#!/usr/bin/bash
+# /usr/local/bin/sb-internet
+
+wifi="$(nmcli dev | grep wifi)"
+eth="$(nmcli dev | grep ethernet)"
+
+echo "$wifi" | grep -wq 'connected' \
+    && icon_wifi="󰤨" \
+    || icon_wifi="󰤭"
+
+echo "$eth" | grep -wq 'connected' \
+    && icon_eth="󰈀" \
+    || icon_eth="󰈁"
+
+printf "%s %s" "$icon_wifi" "$icon_eth"

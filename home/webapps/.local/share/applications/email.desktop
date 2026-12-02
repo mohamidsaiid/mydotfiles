@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Name=email
+Comment=email
+Exec=email
+Terminal=false
+Type=Application
+Icon=webapp-email
+Categories=Network;WebApp;
+StartupNotify=true
+StartupWMClass=email

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Name=youtube
+Comment=youtube
+Exec=youtube
+Terminal=false
+Type=Application
+Icon=webapp-youtube
+Categories=Network;WebApp;
+StartupNotify=true
+StartupWMClass=youtube

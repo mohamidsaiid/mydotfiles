@@ -1,0 +1,25 @@
+#!/bin/bash
+if (($# == 0)); then
+  echo "Usage: dwm-launch-or-focus [window-pattern] [launch-command]"
+  exit 1
+fi
+
+WINDOW_PATTERN="$1"
+LAUNCH_COMMAND="${2:-"$WINDOW_PATTERN"}"
+
+WINDOW_ID=$(wmctrl -l -x | awk -v pat="$WINDOW_PATTERN" '
+  BEGIN { IGNORECASE=1 }
+  tolower($0) ~ tolower(pat) { print $1; exit }
+')
+
+if [[ -n $WINDOW_ID ]]; then
+  DESKTOP=$(xprop -id "$WINDOW_ID" _NET_WM_DESKTOP | awk '{print $3}')
+  TAG=$((DESKTOP + 1))  # convert 0-based index to 1-9
+  sleep 0.3
+  xdotool key --clearmodifiers "super+$TAG"
+  sleep 0.1
+  xdotool windowfocus --sync $(printf '%d' "$WINDOW_ID")
+  xdotool windowraise $(printf '%d' "$WINDOW_ID")
+else
+  setsid $LAUNCH_COMMAND &
+fi

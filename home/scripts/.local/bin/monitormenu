@@ -1,0 +1,57 @@
+#!/bin/sh
+
+
+# Get monitor names dynamically
+MONITORS=$(xrandr | grep " connected" | awk '{print $1}')
+MON1=$(echo "$MONITORS" | sed -n '1p')
+MON2=$(echo "$MONITORS" | sed -n '2p')
+
+# Check if HDMI has content (is active/on)
+hdmi_active() {
+    xrandr | grep "^$MON2 connected" | awk '{print $3}' | grep -q "^[0-9]"
+}
+
+# Handle lid close event
+handle_lid() {
+    if hdmi_active; then
+        xrandr --output "$MON1" --off --output "$MON2" --auto
+    else
+        logger "LID closed, suspending..."
+        slock &
+        zzz
+    fi
+}
+
+# Handle lid close without dmenu
+if [ "$1" = "lid" ]; then
+    handle_lid
+    exit 0
+fi
+
+# Options
+CHOICE=$(printf "Only %s\nOnly %s\nBoth (extend)\nBoth (mirror)\nTurn off %s\nTurn off %s\nClose lid safely" \
+    "$MON1" "$MON2" "$MON1" "$MON2" | dmenu -i -p "Monitor:")
+
+case "$CHOICE" in
+    "Only $MON1")
+        xrandr --output "$MON1" --auto --output "$MON2" --off
+        ;;
+    "Only $MON2")
+        xrandr --output "$MON2" --auto --output "$MON1" --off
+        ;;
+    "Both (extend)")
+        xrandr --output "$MON1" --auto --output "$MON2" --right-of "$MON1" --auto
+        ;;
+    "Both (mirror)")
+        xrandr --output "$MON1" --auto --output "$MON2" --same-as "$MON1"
+        ;;
+    "Turn off $MON1")
+        xrandr --output "$MON1" --off
+        ;;
+    "Turn off $MON2")
+        xrandr --output "$MON2" --off
+        ;;
+    "Close lid safely")
+        handle_lid
+        ;;
+esac

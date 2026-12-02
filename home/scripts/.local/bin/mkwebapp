@@ -1,0 +1,114 @@
+#!/bin/zsh
+set -e
+
+ICON_DIR="$HOME/.local/share/applications/icons"
+APPS_DIR="$HOME/.local/share/applications"
+
+usage() {
+  echo "Usage: mkwebapp <name> <url>"
+  echo "       mkwebapp <name> <url> [icon_url_or_filename] [exec_command] [mime_types]"
+  exit 1
+}
+
+add_scheme() {
+  local url="$1"
+  [[ $url =~ ^[a-zA-Z][a-zA-Z0-9+.-]*: ]] || url="https://$url"
+  echo "$url"
+}
+
+fetch_icon() {
+  local name="$1" url="$2" ref="$3"
+  mkdir -p "$ICON_DIR"
+  if [[ -z $ref ]]; then
+    ref="https://www.google.com/s2/favicons?domain=${url}&sz=128"
+  fi
+  if [[ $ref =~ ^https?:// ]]; then
+    local dest="$ICON_DIR/$name.png"
+    if curl -fsSL -o "$dest" "$ref" && [[ -s $dest ]]; then
+      echo "$dest"
+    else
+      echo ""
+    fi
+  else
+    echo "$ICON_DIR/$ref"
+  fi
+}
+
+write_desktop() {
+  local name="$1" url="$2" icon="$3" exec_cmd="$4" mime="$5"
+  local desktop="$APPS_DIR/$name.desktop"
+  mkdir -p "$APPS_DIR"
+  cat > "$desktop" <<EOF
+[Desktop Entry]
+Version=1.0
+Name=$name
+Comment=$name
+Exec=$exec_cmd
+Terminal=false
+Type=Application
+Icon=$icon
+Categories=Network;WebApp;
+StartupNotify=true
+StartupWMClass=$name
+EOF
+  [[ -n $mime ]] && echo "MimeType=$mime" >> "$desktop"
+  chmod +x "$desktop"
+  update-desktop-database "$APPS_DIR" 2>/dev/null || true
+  echo "$desktop"
+}
+
+install_bin() {
+  local name="$1" url="$2"
+  local bin_path="/usr/local/bin/$name"
+  echo "#!/bin/zsh\nexec web-app $url" | sudo tee "$bin_path" > /dev/null
+  sudo chmod +x "$bin_path"
+  echo "Installed: $bin_path"
+}
+
+# Interactive mode
+if (( $# < 2 )); then
+  if ! command -v gum &>/dev/null; then
+    echo "Error: gum is not installed. Install it or pass arguments directly."
+    echo "  https://github.com/charmbracelet/gum"
+    usage
+  fi
+
+  echo -e "\e[32mCreate a new web app for your launcher.\n\e[0m"
+
+  APP_NAME=$(gum input --prompt "Name > " --placeholder "My App")
+  APP_URL=$(add_scheme "$(gum input --prompt "URL  > " --placeholder "https://example.com")")
+
+  ICON_PATH=$(fetch_icon "$APP_NAME" "$APP_URL" "")
+  if [[ -z $ICON_PATH ]]; then
+    ICON_REF=$(gum input --prompt "Icon > " --placeholder "Could not fetch favicon. Enter icon URL or filename")
+    ICON_PATH=$(fetch_icon "$APP_NAME" "$APP_URL" "$ICON_REF")
+  fi
+
+  EXEC_CMD="$APP_NAME"
+  DESKTOP=$(write_desktop "$APP_NAME" "$APP_URL" "$ICON_PATH" "$EXEC_CMD" "")
+  install_bin "$APP_NAME" "$APP_URL"
+
+  echo -e "\e[32mCreated: $DESKTOP\e[0m"
+  exit 0
+fi
+
+# Non-interactive mode: mkwebapp <name> <url> [icon] [exec] [mime]
+APP_NAME="$1"
+APP_URL=$(add_scheme "$2")
+ICON_REF="${3:-}"
+CUSTOM_EXEC="${4:-}"
+MIME_TYPES="${5:-}"
+
+[[ -z $APP_NAME || -z $APP_URL ]] && usage
+
+ICON_PATH=$(fetch_icon "$APP_NAME" "$APP_URL" "$ICON_REF")
+if [[ -z $ICON_PATH ]]; then
+  echo "Warning: Could not fetch icon. The app will have no icon."
+  ICON_PATH=""
+fi
+
+EXEC_CMD="${CUSTOM_EXEC:-$APP_NAME}"
+DESKTOP=$(write_desktop "$APP_NAME" "$APP_URL" "$ICON_PATH" "$EXEC_CMD" "$MIME_TYPES")
+install_bin "$APP_NAME" "$APP_URL"
+
+echo "Created: $DESKTOP"
