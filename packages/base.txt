@@ -29,3 +29,10 @@ fastfetch
 gum
 opendoas
 xtools
+# lf previews (previewer script)
+file
+exiftool
+ffmpegthumbnailer
+poppler-utils
+atool
+librsvg-utils

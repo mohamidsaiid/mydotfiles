@@ -1,0 +1,5 @@
+#!/bin/sh
+# clear the ueberzug image when lf moves off a previewed file
+[ -n "$FIFO_UEBERZUG" ] && [ -p "$FIFO_UEBERZUG" ] && \
+	printf '{"action": "remove", "identifier": "PREVIEW"}\n' > "$FIFO_UEBERZUG"
+exit 0

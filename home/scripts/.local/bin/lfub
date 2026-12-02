@@ -1,0 +1,22 @@
+#!/bin/sh
+# lf with ueberzug image previews (X11). Falls back to plain lf on Wayland/SSH
+# or when ueberzug is missing. Used by the previewer/cleaner in ~/.config/lf.
+set -e
+
+if [ -n "$SSH_CLIENT" ] || [ -n "$SSH_TTY" ] || [ -n "$WAYLAND_DISPLAY" ] \
+	|| [ -z "$DISPLAY" ] || ! command -v ueberzug >/dev/null 2>&1; then
+	exec lf "$@"
+fi
+
+cleanup() {
+	exec 3>&-
+	rm -f "$FIFO_UEBERZUG"
+}
+
+mkdir -p "${XDG_CACHE_HOME:-$HOME/.cache}/lf"
+export FIFO_UEBERZUG="${XDG_CACHE_HOME:-$HOME/.cache}/lf/ueberzug-$$"
+mkfifo "$FIFO_UEBERZUG"
+ueberzug layer -s -p json < "$FIFO_UEBERZUG" &
+exec 3>"$FIFO_UEBERZUG"
+trap cleanup HUP INT QUIT TERM EXIT
+lf "$@" 3>&-

@@ -42,3 +42,6 @@ ueberzug	ueberzug	ueberzug	-
 gum	gum	-	-
 fastfetch	fastfetch	fastfetch	fastfetch
 xdg-user-dirs	xdg-user-dirs	xdg-user-dirs	xdg-user-dirs
+exiftool	perl-image-exiftool	libimage-exiftool-perl	perl-Image-ExifTool
+poppler-utils	poppler	poppler-utils	poppler-utils
+librsvg-utils	librsvg	librsvg2-bin	librsvg2-tools
