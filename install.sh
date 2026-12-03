@@ -27,6 +27,13 @@ as_root() {
   else echo "need root for: $* (no sudo/doas found)" >&2; return 1; fi
 }
 
+# "a|b" = any of these commands is fine
+has_cmd() {
+  local c IFS='|'
+  for c in $1; do command -v "$c" >/dev/null && return 0; done
+  return 1
+}
+
 has_header() {
   local d
   for d in /usr/include /usr/local/include; do [ -f "$d/$1" ] && return 0; done
@@ -38,8 +45,8 @@ step_check() {
   local kind name purpose missing=0 optional=()
   while read -r kind name purpose; do
     case $kind in
-      cmd) command -v "$name" >/dev/null || { printf '  missing  %-22s %s\n' "$name" "$purpose"; missing=$((missing+1)); } ;;
-      opt) command -v "$name" >/dev/null || optional+=("$name") ;;
+      cmd) has_cmd "$name" || { printf '  missing  %-22s %s\n' "$name" "$purpose"; missing=$((missing+1)); } ;;
+      opt) has_cmd "$name" || optional+=("$name") ;;
       lib) pkg-config --exists "$name" 2>/dev/null || { printf '  missing  %-22s dev headers for %s\n' "lib:$name" "$purpose"; missing=$((missing+1)); } ;;
       hdr) has_header "$name" || { printf '  missing  %-22s dev headers for %s\n' "$name" "$purpose"; missing=$((missing+1)); } ;;
     esac

@@ -22,5 +22,9 @@ by distro; these are the ones that usually differ from the command name.
 | lib `freetype2` `fontconfig` | freetype2 fontconfig | libfreetype-dev libfontconfig-dev | freetype-devel fontconfig-devel | freetype-devel fontconfig-devel | freetype2-devel fontconfig-devel |
 | `security/pam_appl.h` | pam | libpam0g-dev | pam-devel | pam-devel | pam-devel |
 
+Debian/Ubuntu name some commands differently: `bat` is `batcat`, `fd` is `fdfind`.
+Link them so scripts find the usual name:
+`ln -s /usr/bin/batcat ~/.local/bin/bat; ln -s /usr/bin/fdfind ~/.local/bin/fd`
+
 Not packaged everywhere (build from source or use the distro's extra repos):
 `ghostty`, `lf`, `yazi`, `gum`, `brillo`, `nsxiv`, Brave.

@@ -1,7 +1,7 @@
 # Everything the setup expects, by what it is for. Install these with your
 # distro's package manager (names differ; DEPENDENCIES.md has hints).
 # Format: <kind> <name> <purpose>
-#   cmd = executable that must be on $PATH
+#   cmd = executable that must be on $PATH ("a|b" = either name)
 #   lib = pkg-config module (development headers) needed to build suckless/
 #   hdr = C header needed to build suckless/
 # Lines starting with "opt" are optional: reported, but not counted as missing.
@@ -19,7 +19,7 @@ cmd fc-cache     font cache (fontconfig)
 cmd zoxide       cd replacement
 cmd fzf          fuzzy finder
 cmd rg           ripgrep
-cmd bat          lf previews, cat
+cmd bat|batcat   lf previews, cat (Debian: batcat)
 cmd jq           lf previews, scripts
 cmd nvim         editor
 cmd tmux         terminal multiplexer
