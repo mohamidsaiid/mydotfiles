@@ -1,4 +1,4 @@
-font-awesome
+woff2-font-awesome
+noto-fonts
 noto-fonts-emoji
 noto-fonts-cjk
-noto-fonts-ttf

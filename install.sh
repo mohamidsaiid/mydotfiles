@@ -1,39 +1,44 @@
 #!/usr/bin/env bash
-# Rebuild the dwm desktop on a fresh machine (Void first, other distros best-effort).
+# Rebuild the dwm desktop on a fresh Arch Linux install (pacman + paru, systemd).
 #
 #   ./install.sh --all          everything below, in order
-#   ./install.sh --pkgs         install packages from packages/*.txt
-#   ./install.sh --system       /etc files, sddm theme, services (needs root)
+#   ./install.sh --pkgs         pacman packages, paru (AUR helper), AUR packages
+#   ./install.sh --system       /etc files, sddm theme, systemd services (needs root)
 #   ./install.sh --assets       nerd fonts + cursor theme
 #   ./install.sh --build        build + install suckless/ (dwm dmenu slock slstatus dwmblocks)
 #   ./install.sh --shell        oh-my-zsh, powerlevel10k, tmux tpm, default shell -> zsh
 #   ./install.sh --stow         symlink home/* into $HOME (conflicts backed up)
-#   ./install.sh --brave        install Brave browser
+#   ./install.sh --brave        install Brave browser (AUR brave-bin)
 #
 # Every step is safe to re-run.
 set -euo pipefail
 
 DOTFILES=$(cd "$(dirname "$0")" && pwd)
-export DOTFILES
-. "$DOTFILES/lib/distro.sh"
-
 BACKUP="$HOME/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
-say() { printf '\n\033[1;35m==> %s\033[0m\n' "$*"; }
 
-pkg_lists() { grep -hvE '^\s*(#|$)' "$DOTFILES"/packages/*.txt; }
+say() { printf '\n\033[1;35m==> %s\033[0m\n' "$*"; }
+as_root() { if [ "$(id -u)" -eq 0 ]; then "$@"; else sudo "$@"; fi; }
+pkg_list() { grep -hvE '^\s*(#|$)' "$@"; }
+
+ensure_paru() {
+  command -v paru >/dev/null && return
+  as_root pacman -S --needed --noconfirm base-devel git
+  local tmp; tmp=$(mktemp -d)
+  git clone -q https://aur.archlinux.org/paru-bin.git "$tmp/paru-bin"
+  ( cd "$tmp/paru-bin" && makepkg -si --noconfirm )
+  rm -rf "$tmp"
+}
 
 step_pkgs() {
-  say "packages ($PM)"
-  if [ "$PM" = xbps ]; then
-    as_root xbps-install -Sy void-repo-nonfree
-  fi
-  pkg_update
-  local list=() p
-  while read -r p; do
-    # shellcheck disable=SC2207
-    list+=($(map_pkg "$p"))
-  done < <(pkg_lists)
-  pkg_install "${list[@]}"
+  say "pacman packages"
+  local list
+  mapfile -t list < <(pkg_list "$DOTFILES"/packages/{base,x11,audio-net,apps,dev,fonts,system}.txt)
+  as_root pacman -Syu --needed --noconfirm "${list[@]}"
+
+  say "AUR packages"
+  ensure_paru
+  mapfile -t list < <(pkg_list "$DOTFILES/packages/aur.txt")
+  [ ${#list[@]} -eq 0 ] || paru -S --needed --noconfirm "${list[@]}"
 }
 
 step_system() {
@@ -44,13 +49,9 @@ step_system() {
     as_root install -Dm644 "$DOTFILES/system/$f" "/$f"
   done
 
-  if command -v doas >/dev/null && ! as_root test -s /etc/doas.conf; then
-    sed "s/__USER__/$USER/" "$DOTFILES/system/doas.conf.in" | as_root install -Dm400 /dev/stdin /etc/doas.conf
-  fi
-
   say "sddm theme"
   local url commit variant
-  # shellcheck disable=SC1090,SC2154
+  # shellcheck disable=SC1090
   . <(grep -E '^(url|commit|variant)=' "$DOTFILES/system/sddm-theme.conf")
   local theme=/usr/share/sddm/themes/sddm-astronaut-theme
   if [ ! -d "$theme" ]; then
@@ -62,26 +63,19 @@ step_system() {
   fi
   as_root sed -i "s|^ConfigFile=.*|ConfigFile=$variant|" "$theme/metadata.desktop"
 
-  say "services"
+  say "systemd services"
   local s
-  grep -vE '^\s*(#|$)' "$DOTFILES/system/services.txt" | while read -r s; do
-    if [ -d /etc/sv ]; then                                   # runit (Void)
-      [ -d "/etc/sv/$s" ] && [ ! -e "/var/service/$s" ] && as_root ln -s "/etc/sv/$s" /var/service/
-    elif command -v systemctl >/dev/null; then                # systemd distros
-      as_root systemctl enable "$s" 2>/dev/null || true
-    fi
+  pkg_list "$DOTFILES/system/services.txt" | while read -r s; do
+    as_root systemctl enable "$s" || echo "WARN could not enable $s"
   done
-  if [ -d /etc/sv ] && [ -e /var/service/NetworkManager ] && [ -e /var/service/dhcpcd ]; then
-    echo "note: dhcpcd and NetworkManager both enabled; NetworkManager handles DHCP itself."
-    echo "      disable dhcpcd with: doas rm /var/service/dhcpcd"
-  fi
   getent group docker >/dev/null && as_root usermod -aG docker "$USER" || true
+  getent group video  >/dev/null && as_root usermod -aG video  "$USER" || true   # brillo
 }
 
 step_assets() {
   say "nerd fonts"
   local f dir=$HOME/.local/share/fonts
-  grep -vE '^\s*(#|$)' "$DOTFILES/assets/fonts.txt" | while read -r f; do
+  pkg_list "$DOTFILES/assets/fonts.txt" | while read -r f; do
     [ -d "$dir/$f" ] && continue
     mkdir -p "$dir/$f"
     curl -fsSL "https://github.com/ryanoasis/nerd-fonts/releases/latest/download/$f.tar.xz" | tar -xJ -C "$dir/$f"
@@ -90,7 +84,7 @@ step_assets() {
 
   say "cursor theme"
   local name url
-  grep -vE '^\s*(#|$)' "$DOTFILES/assets/cursors.txt" | while IFS=$'\t' read -r name url; do
+  pkg_list "$DOTFILES/assets/cursors.txt" | while IFS=$'\t' read -r name url; do
     [ -d "$HOME/.icons/$name" ] && continue
     mkdir -p "$HOME/.icons"
     curl -fsSL "$url" | tar -xJ -C "$HOME/.icons"
@@ -117,13 +111,13 @@ step_shell() {
   [ -d "$p10k" ] || git clone -q --depth=1 https://github.com/romkatv/powerlevel10k.git "$p10k"
   [ -d "$HOME/.tmux/plugins/tpm" ] || git clone -q --depth=1 https://github.com/tmux-plugins/tpm "$HOME/.tmux/plugins/tpm"
   if [ "$(basename "${SHELL:-}")" != zsh ] && command -v zsh >/dev/null; then
-    chsh -s "$(command -v zsh)" || as_root chsh -s "$(command -v zsh)" "$USER"
+    chsh -s "$(command -v zsh)"
   fi
 }
 
 step_stow() {
   say "stow"
-  command -v stow >/dev/null || pkg_install "$(map_pkg stow)"
+  command -v stow >/dev/null || as_root pacman -S --needed --noconfirm stow
   git -C "$DOTFILES" submodule update --init --recursive
   local pkg rel
   for pkg in "$DOTFILES"/home/*/; do
@@ -153,22 +147,14 @@ step_stow() {
 
 step_brave() {
   say "brave"
-  if command -v brave-browser >/dev/null || command -v brave >/dev/null; then echo "already installed"; return; fi
-  if [ "$PM" = xbps ]; then
-    # Void has no official Brave package: build the brave-bin template with xbps-src
-    local vp="$HOME/src/void-packages"
-    [ -d "$vp" ] || git clone -q --depth=1 https://github.com/void-linux/void-packages "$vp"
-    cp -r "$DOTFILES/packages/void-srcpkgs/brave-bin" "$vp/srcpkgs/"
-    ( cd "$vp" && ./xbps-src binary-bootstrap && ./xbps-src pkg brave-bin )
-    as_root xbps-install -y -R "$vp/hostdir/binpkgs" brave-bin
-  else
-    curl -fsS https://dl.brave.com/install.sh | sh
-  fi
+  ensure_paru
+  paru -S --needed --noconfirm brave-bin
 }
 
 main() {
   [ $# -gt 0 ] || { sed -n '2,13p' "$0" | sed 's/^# \{0,1\}//'; exit 1; }
-  detect_pm
+  command -v pacman >/dev/null || { echo "this branch is for Arch Linux (pacman not found)" >&2; exit 1; }
+  [ "$(id -u)" -ne 0 ] || { echo "run as your normal user (sudo is used where needed)" >&2; exit 1; }
   local a
   for a in "$@"; do
     case $a in

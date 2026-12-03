@@ -1,6 +1,7 @@
 nodejs
+npm
 go
-python3-pip
+python-pip
 docker
 docker-compose
 lazygit

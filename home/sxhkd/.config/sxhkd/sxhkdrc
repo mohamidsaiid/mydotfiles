@@ -61,7 +61,7 @@ super + shift + Escape
     powermenu
 
 super + i 
-    slock &; doas zzz
+    slock & systemctl suspend
 
 Print 
     maim "/home/$USER/Pictures/$(date).jpg"

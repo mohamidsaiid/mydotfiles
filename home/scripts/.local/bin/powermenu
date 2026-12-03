@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# powermenu.sh — dmenu power menu for dwm + Void Linux (runit)
+# powermenu.sh — dmenu power menu for dwm on Arch (systemd/logind)
 # Install:
 #   sudo cp powermenu.sh /usr/local/bin/powermenu
 #   sudo chmod +x /usr/local/bin/powermenu
@@ -29,8 +29,7 @@ CHOSEN=$(printf "%b" "$OPTIONS" | dmenu "${DMENU_ARGS[@]}")
 case "$CHOSEN" in
   "  Lock")
     # slock is the suckless locker and pairs naturally with dwm
-    # i3lock is also fine: sudo xbps-install i3lock
-    if   command -v slock   &>/dev/null; then doas slock
+        if   command -v slock   &>/dev/null; then slock
     elif command -v i3lock  &>/dev/null; then i3lock -c 282a36
     else notify-send "powermenu" "No screen locker found (install slock or i3lock)"; fi
     ;;
@@ -41,26 +40,22 @@ case "$CHOSEN" in
     ;;
 
   "  Suspend")
-    # zzz is Void's built-in suspend helper (part of base system)
-    # It handles s2ram/s2disk without needing root if configured
     slock &
-    doas zzz
+    systemctl suspend
     ;;
 
   "  Hibernate")
-    # zzz is Void's built-in suspend helper (part of base system)
-    # It handles s2ram/s2disk without needing root if configured
     slock &
-    doas ZZZ
+    systemctl hibernate
     ;;
 
 
   "  Reboot")
-    doas reboot
+    systemctl reboot
     ;;
 
   "  Shutdown")
-    doas poweroff
+    systemctl poweroff
     ;;
 
   "  Cancel"|"")

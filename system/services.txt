@@ -1,16 +1,8 @@
-# runit services to enable on Void (ln -s /etc/sv/<name> /var/service/)
-dbus
-elogind
-polkitd
+# systemd units to enable
 NetworkManager
 sddm
-turnstiled
-chronyd
+systemd-timesyncd
 acpid
-udisks2
-rtkit
-alsa
-vnstatd
+vnstat
 sshd
 docker
-containerd

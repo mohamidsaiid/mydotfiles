@@ -1,4 +1,4 @@
-# shell + cli tools (ranked by real use in shell history)
+# shell + cli tools
 zsh
 zoxide
 fzf
@@ -18,8 +18,7 @@ lf
 yazi
 btop
 tldr
-w3m-img
-ueberzug
+w3m
 unzip
 zip
 7zip
@@ -27,12 +26,11 @@ unrar
 ncdu
 fastfetch
 gum
-opendoas
-xtools
-# lf previews (previewer script)
+# lf previews
 file
-exiftool
+perl-image-exiftool
 ffmpegthumbnailer
-poppler-utils
+poppler
 atool
-librsvg-utils
+librsvg
+ueberzug

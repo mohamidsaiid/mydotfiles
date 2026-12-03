@@ -128,10 +128,10 @@ export XDG_CONFIG_DIRS="/etc/xdg"
 alias c='clear'
 alias q='exit'
 
-## xbps 
-alias i='doas xbps-install -S'
-alias u='i; doas xbps-install -u xbps; doas xbps-install -u'
-alias sp='doas xbps-query -Rs'
+## pacman / AUR (paru)
+alias i='paru -S'
+alias u='paru -Syu'
+alias sp='paru -Ss'
 
 set -o vi 
 

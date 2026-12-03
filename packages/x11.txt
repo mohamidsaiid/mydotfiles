@@ -1,5 +1,11 @@
 # dwm / X11 desktop
-xorg
+xorg-server
+xorg-xinit
+xorg-xrandr
+xorg-xprop
+xorg-setxkbmap
+xorg-xsetroot
+xf86-input-libinput
 sddm
 qt6-svg
 qt6-virtualkeyboard
@@ -15,18 +21,17 @@ xclip
 xdotool
 wmctrl
 rofi
-redshift-gtk
-brillo
+redshift
 playerctl
 xdg-utils
 xdg-user-dirs
 ghostty
 # build deps for suckless/
 base-devel
-libX11-devel
-libXft-devel
-libXinerama-devel
-libXrandr-devel
-imlib2-devel
-yajl-devel
-pam-devel
+libx11
+libxft
+libxinerama
+libxrandr
+imlib2
+yajl
+pam

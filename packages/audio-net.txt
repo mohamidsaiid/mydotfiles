@@ -1,6 +1,7 @@
 pipewire
 wireplumber
-alsa-pipewire
+pipewire-alsa
+pipewire-pulse
 pavucontrol
-NetworkManager
+networkmanager
 network-manager-applet
