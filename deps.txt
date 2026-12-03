@@ -1,0 +1,79 @@
+# Everything the setup expects, by what it is for. Install these with your
+# distro's package manager (names differ; DEPENDENCIES.md has hints).
+# Format: <kind> <name> <purpose>
+#   cmd = executable that must be on $PATH
+#   lib = pkg-config module (development headers) needed to build suckless/
+#   hdr = C header needed to build suckless/
+# Lines starting with "opt" are optional: reported, but not counted as missing.
+
+# --- core shell
+cmd zsh          shell
+cmd git          everything
+cmd curl         installer downloads
+cmd stow         links configs into $HOME
+cmd tar          installer
+cmd make         build suckless
+cmd cc           build suckless (gcc or clang)
+cmd pkg-config   build suckless
+cmd fc-cache     font cache (fontconfig)
+cmd zoxide       cd replacement
+cmd fzf          fuzzy finder
+cmd rg           ripgrep
+cmd bat          lf previews, cat
+cmd jq           lf previews, scripts
+cmd nvim         editor
+cmd tmux         terminal multiplexer
+cmd lf           file manager
+cmd file         lf previews
+opt yazi         file manager (alt)
+opt btop         system monitor
+opt lazygit      git tui
+opt gh           github cli
+opt exiftool     lf previews (metadata)
+opt ueberzug     lf image previews
+opt ffmpegthumbnailer lf video previews
+opt pdftoppm     lf pdf previews (poppler)
+opt atool        lf archive previews
+opt rsvg-convert lf svg previews (librsvg)
+
+# --- X11 desktop
+cmd Xorg         X server
+cmd xrandr       monitors (monitormenu)
+cmd xprop        launch-or-focus
+cmd setxkbmap    keyboard layouts
+cmd dbus-run-session dwm session
+cmd sxhkd        hotkeys
+cmd polybar      bar
+cmd picom        compositor
+cmd feh          wallpaper
+cmd rofi         launcher
+cmd dex          xdg autostart
+cmd maim         screenshots
+cmd xclip        clipboard
+cmd xdotool      launch-or-focus
+cmd wmctrl       launch-or-focus
+cmd playerctl    media keys
+cmd pactl        volume keys (pipewire-pulse or pulseaudio)
+cmd wireplumber  audio session
+cmd ghostty      terminal
+cmd xdg-open     xdg-utils
+opt sddm         login manager (or use startx)
+opt brillo       backlight
+opt redshift     night light
+opt nsxiv        image viewer
+opt zathura      pdf viewer
+opt nmtui        networkmanager tui
+opt docker       containers
+opt node         javascript
+opt go           go
+
+# --- build deps for suckless/
+lib x11          dwm dmenu slock slstatus dwmblocks
+lib xft          dwm dmenu
+lib xinerama     dwm dmenu
+lib xrandr       slock
+lib imlib2       slock (blur/logo patches)
+lib yajl         dwm ipc patch
+lib freetype2    dwm dmenu
+lib fontconfig   dwm dmenu
+hdr security/pam_appl.h slock (pam)

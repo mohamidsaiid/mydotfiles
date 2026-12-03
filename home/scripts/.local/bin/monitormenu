@@ -18,7 +18,7 @@ handle_lid() {
     else
         logger "LID closed, suspending..."
         slock &
-        zzz
+        syspower suspend
     fi
 }
 

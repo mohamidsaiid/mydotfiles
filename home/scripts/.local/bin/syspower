@@ -1,0 +1,26 @@
+#!/bin/sh
+# syspower suspend|hibernate|reboot|poweroff
+# Works on any init: logind (systemd or elogind) first, then Void's zzz/ZZZ,
+# then plain commands through sudo/doas.
+action=$1
+case $action in suspend|hibernate|reboot|poweroff) ;; *)
+  echo "usage: syspower suspend|hibernate|reboot|poweroff" >&2; exit 1 ;; esac
+
+root() {
+  if [ "$(id -u)" -eq 0 ]; then "$@"
+  elif command -v doas >/dev/null 2>&1; then doas "$@"
+  else sudo "$@"; fi
+}
+
+if command -v loginctl >/dev/null 2>&1 && loginctl "$action" 2>/dev/null; then
+  exit 0
+fi
+
+case $action in
+  suspend)   command -v zzz >/dev/null 2>&1 && exec root zzz
+             echo mem | root tee /sys/power/state >/dev/null ;;
+  hibernate) command -v ZZZ >/dev/null 2>&1 && exec root ZZZ
+             echo disk | root tee /sys/power/state >/dev/null ;;
+  reboot)    root reboot ;;
+  poweroff)  root poweroff ;;
+esac

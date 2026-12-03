@@ -1,4 +1,0 @@
-zathura
-zathura-pdf-mupdf
-vlc
-Thunar

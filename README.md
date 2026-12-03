@@ -1,23 +1,37 @@
 # dotfiles
 
-My dwm desktop on Void Linux: configs, suckless builds, packages, services, fonts.
-Other distros (Arch, Debian/Ubuntu, Fedora) work best-effort through `packages/map.tsv`.
+My dwm desktop, **distro-agnostic branch**: configs, suckless builds, fonts.
+No package manager, init system or privilege tool is assumed.
+
+Branches: `main` = Void Linux (xbps, runit) · `arch` = Arch Linux (pacman/paru, systemd) ·
+`agnostic` = any distro.
 
 ## New machine
 
 ```sh
-# fresh Void install, logged in as your user, network up
-sudo xbps-install -Sy git curl          # or doas
-git clone --recurse-submodules https://github.com/mohamidsaiid/mydotfiles ~/dotfiles
+git clone --recurse-submodules -b agnostic https://github.com/mohamidsaiid/mydotfiles ~/dotfiles
 cd ~/dotfiles
-./install.sh --all
-$EDITOR ~/.config/secrets.env           # paste API keys
-./install.sh --brave                    # optional
-reboot                                  # sddm -> dwm session
+./install.sh --check        # lists missing tools/libs; install them with your package manager
+./install.sh --all          # fonts, cursor, suckless build, zsh setup, stow
+./install.sh --system       # optional: touchpad conf, dwm xsession, sddm theme
+$EDITOR ~/.config/secrets.env
 ```
 
-`--all` runs: `--pkgs` → `--system` → `--assets` → `--build` → `--shell` → `--stow`.
-Each step can run alone and is safe to repeat.
+Log in with sddm (dwm session) or run `startx` from a tty.
+
+### Services
+
+Not touched by the installer. Enable with your init system (systemd, runit, OpenRC, s6, …):
+dbus, a seat/session manager (systemd-logind or elogind), NetworkManager, sddm (optional),
+time sync, acpid, docker (optional), sshd (optional).
+
+### Portability notes
+
+- Power actions go through `syspower` (`~/.local/bin`): `loginctl` when logind/elogind is
+  running, else Void's `zzz`/`ZZZ`, else `reboot`/`poweroff` via sudo or doas.
+- Shell aliases `i`/`u`/`sp` (install/upgrade/search) detect xbps, paru/yay/pacman, apt,
+  dnf, zypper or apk at run time.
+- `~/.profile` only sets `DBUS_SESSION_BUS_ADDRESS` when the per-user bus exists.
 
 ## Layout
 
@@ -25,11 +39,11 @@ Each step can run alone and is safe to repeat.
 |---|---|
 | `home/<pkg>/` | stow packages, mirror `$HOME` (zsh, x11, sxhkd, polybar, picom, ghostty, tmux, lf, yazi, btop, rofi, thunar, xdg, git, scripts, webapps, wallpapers, …) |
 | `home/nvim/.config/nvim` | submodule → [neorickkk](https://github.com/mohamidsaiid/neorickkk) |
-| `home/scripts/.local/bin` | launch-or-focus, powermenu, monitormenu, dwmblocks `sb-*`, web-app launchers, mkwebapp |
+| `home/scripts/.local/bin` | syspower, launch-or-focus, powermenu, monitormenu, dwmblocks `sb-*`, web-app launchers, mkwebapp |
 | `suckless/` | patched dwm, dmenu, slock, slstatus, dwmblocks (+ the patches used) |
-| `packages/*.txt` | packages actually used (Void names); `map.tsv` translates for other distros |
-| `packages/void-srcpkgs/` | xbps-src templates (brave-bin, picom-ibhagwan) |
-| `system/` | `/etc` files (touchpad, sddm), dwm xsession, runit services list, sddm theme pin |
+| `deps.txt` | required/optional commands and build libraries, checked by `--check` |
+| `DEPENDENCIES.md` | package-name hints per distro |
+| `system/` | `/etc` files (touchpad, sddm), dwm xsession, sddm theme pin |
 | `assets/` | Nerd Fonts + cursor theme, downloaded at install |
 | `MIGRATION.log` | which copy (laptop vs old GitHub repo) won for each file during the move |
 
